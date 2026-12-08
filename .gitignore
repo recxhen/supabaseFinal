@@ -1,0 +1,13 @@
+# 環境變數（最重要，防止 Supabase 金鑰外洩）
+.env
+.env.local
+.env.*.local
+
+# 套件與編譯產物
+node_modules
+dist
+dist-ssr
+
+# 系統與編輯器暫存檔
+.DS_Store
+*.local
