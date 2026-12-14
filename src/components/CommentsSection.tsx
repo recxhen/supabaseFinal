@@ -4,7 +4,7 @@ import { useAction, useQuery } from "../lib/hooks";
 import { fmt } from "../lib/errors";
 import { Link } from "../lib/router";
 import { addComment, deleteComment, getAuthors, listComments, updateComment } from "../data/api";
-import { AuthorName, Loading, Msg, Section, Stars } from "./ui";
+import { AuthorName, Loading, Msg, Section, StarInput, Stars } from "./ui";
 
 export default function CommentsSection({ facilityId }: { facilityId: number }) {
   const { user } = useAuth();
@@ -47,19 +47,11 @@ export default function CommentsSection({ facilityId }: { facilityId: number }) 
     if (ok) q.reload();
   }
 
-  const scoreSelect = (v: number, set: (n: number) => void) => (
-    <select value={v} onChange={(e) => set(Number(e.target.value))}>
-      {[5, 4, 3, 2, 1].map((n) => (
-        <option key={n} value={n}>{n} 分</option>
-      ))}
-    </select>
-  );
-
   return (
     <Section title={`評論與評分${avg ? `（平均 ${avg} / 5，共 ${comments.length} 則）` : ""}`}>
       {user ? (
         <form className="form" onSubmit={submit}>
-          <label>評分{scoreSelect(score, setScore)}</label>
+          <label>評分<StarInput value={score} onChange={setScore} /></label>
           <textarea placeholder="評論內容（可留空）" value={text} onChange={(e) => setText(e.target.value)} />
           <button disabled={act.busy}>新增評論</button>
         </form>
@@ -76,7 +68,7 @@ export default function CommentsSection({ facilityId }: { facilityId: number }) 
           </div>
           {editing === c.review_id ? (
             <div className="form">
-              <label>評分{scoreSelect(eScore, setEScore)}</label>
+              <label>評分<StarInput value={eScore} onChange={setEScore} /></label>
               <textarea value={eText} onChange={(e) => setEText(e.target.value)} />
               <div>
                 <button disabled={act.busy} onClick={() => saveEdit(c.review_id)}>儲存</button>{" "}
