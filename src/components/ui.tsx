@@ -24,7 +24,7 @@ export function AuthorName({ id, authors }: { id: string; authors: Map<string, P
 }
 
 export function Stars({ score }: { score: number }) {
-  return <span aria-label={`${score} 分`}>{"★".repeat(score) + "☆".repeat(5 - score)} ({score}/5)</span>;
+  return <span className="stars" aria-label={`${score} 分`}>{"★".repeat(score) + "☆".repeat(5 - score)} ({score}/5)</span>;
 }
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {

@@ -14,7 +14,7 @@ function Nav() {
   const { user, profile, signOut } = useAuth();
   return (
     <nav className="nav">
-      <Link to="/">首頁</Link>
+      <Link to="/"><span className="brand">校園設施平台</span></Link>
       <Link to="/facilities">設施查詢</Link>
       {profile?.role === "admin" && <Link to="/admin">行政管理</Link>}
       <span className="spacer" />
@@ -57,6 +57,7 @@ export default function App() {
       <main className="main">
         <Routes />
       </main>
+      <footer className="footer">校園設施管理平台 ｜ 查詢設施、評論評分、維修紀錄</footer>
     </AuthProvider>
   );
 }
