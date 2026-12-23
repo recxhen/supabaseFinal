@@ -96,19 +96,19 @@ export default function FacilitySearch() {
             <table>
               <thead>
                 <tr>
-                  <th>設施名稱</th><th>類型</th><th>單間</th><th>單間屬性</th>
-                  <th>大樓</th><th>樓層</th><th>所屬廁所</th><th>使用狀態</th>
+                  <th>設施名稱</th><th>樓層</th><th>類型</th><th>單間</th><th>單間屬性</th>
+                  <th>大樓</th><th>所屬廁所</th><th>使用狀態</th>
                 </tr>
               </thead>
               <tbody>
                 {results.data.map((f) => (
                   <tr key={f.facility_id}>
                     <td><Link to={`/facilities/${f.facility_id}`}>{f.facility_name}</Link></td>
+                    <td>{floorLabel(f.floor_number)}</td>
                     <td>{TYPE_LABEL[f.facility_type]}</td>
                     <td>{f.stall_id !== null ? `${f.stall_name} (#${f.stall_number})` : ""}</td>
                     <td>{stallAttrs(f)}</td>
                     <td>{f.building_name}</td>
-                    <td>{floorLabel(f.floor_number)}</td>
                     <td>{f.bathroom_name ?? ""}</td>
                     <td><StatusBadge status={f.status} /></td>
                   </tr>

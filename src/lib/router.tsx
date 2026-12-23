@@ -18,6 +18,6 @@ export function navigate(to: string) {
   window.location.hash = to;
 }
 
-export function Link({ to, children }: { to: string; children: ReactNode }) {
-  return <a href={"#" + to}>{children}</a>;
+export function Link({ to, children, className }: { to: string; children: ReactNode; className?: string }) {
+  return <a href={"#" + to} className={className}>{children}</a>;
 }

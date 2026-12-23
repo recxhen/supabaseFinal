@@ -80,6 +80,52 @@ export async function listRepairs(facilityId: number): Promise<RepairRow[]> {
   );
 }
 
+async function facilitiesByIds(ids: number[]): Promise<Map<number, FacilityDetail>> {
+  const map = new Map<number, FacilityDetail>();
+  const uniq = [...new Set(ids)];
+  if (uniq.length === 0) return map;
+  const rows = must(
+    await supabase.from("facility_details").select("*").in("facility_id", uniq)
+  ) as FacilityDetail[];
+  rows.forEach((r) => map.set(r.facility_id, r));
+  return map;
+}
+
+/** 所有評論（含設施與作者資訊），最新在前。 */
+export async function listAllComments() {
+  const comments = must(
+    await supabase.from("comment").select("*").order("created_at", { ascending: false })
+  ) as CommentRow[];
+  const [facilities, authors] = await Promise.all([
+    facilitiesByIds(comments.map((c) => c.facility_id)),
+    getAuthors(comments.map((c) => c.user_id)),
+  ]);
+  return { comments, facilities, authors };
+}
+
+export interface RepairedFacility {
+  facility: FacilityDetail;
+  count: number;
+  latest: string;
+}
+
+/** 所有有維修紀錄的設施，依最近維修時間排序。 */
+export async function listRepairedFacilities(): Promise<RepairedFacility[]> {
+  const repairs = must(
+    await supabase.from("repair_record").select("*").order("created_at", { ascending: false })
+  ) as RepairRow[];
+  const facilities = await facilitiesByIds(repairs.map((r) => r.facility_id));
+  const agg = new Map<number, RepairedFacility>();
+  for (const r of repairs) {
+    const f = facilities.get(r.facility_id);
+    if (!f) continue;
+    const cur = agg.get(r.facility_id);
+    if (cur) cur.count++;
+    else agg.set(r.facility_id, { facility: f, count: 1, latest: r.created_at });
+  }
+  return [...agg.values()];
+}
+
 /** 作者資訊：只查 public_user_info；查無資料者由畫面顯示「使用者」。 */
 export async function getAuthors(ids: string[]): Promise<Map<string, PublicUser>> {
   const map = new Map<string, PublicUser>();

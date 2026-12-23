@@ -11,20 +11,18 @@ export default function Home() {
         <p>查詢校園設施的位置、使用狀態、評論評分與維修紀錄。未登入也可以查詢。</p>
       </div>
       <div className="features">
-        <div className="card c1">
-          <h2>
-            <Link to="/facilities">🏫 校園設施查詢</Link>
-          </h2>
+        <Link to="/facilities" className="card c1 feature-link">
+          <h2>🏫 校園設施查詢</h2>
           <p className="muted">依大樓、樓層、設施類型逐層查詢。</p>
-        </div>
-        <div className="card c2">
+        </Link>
+        <Link to="/comments" className="card c2 feature-link">
           <h2>💬 評論評分</h2>
           <p className="muted">登入後可對設施發表評論與評分。</p>
-        </div>
-        <div className="card c3">
+        </Link>
+        <Link to="/repairs" className="card c3 feature-link">
           <h2>🛠️ 維修紀錄</h2>
           <p className="muted">查看設施的維修歷史與目前狀態。</p>
-        </div>
+        </Link>
       </div>
       {user ? (
         <div className="card">

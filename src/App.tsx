@@ -8,6 +8,8 @@ import Profile from "./pages/Profile";
 import FacilitySearch from "./pages/FacilitySearch";
 import FacilityDetail from "./pages/FacilityDetail";
 import Admin from "./pages/Admin";
+import CommentsOverview from "./pages/CommentsOverview";
+import RepairsOverview from "./pages/RepairsOverview";
 import { ROLE_LABEL } from "./types";
 
 function Nav() {
@@ -45,6 +47,8 @@ function Routes() {
     case "/register": return <Register />;
     case "/profile": return <Profile />;
     case "/facilities": return <FacilitySearch />;
+    case "/comments": return <CommentsOverview />;
+    case "/repairs": return <RepairsOverview />;
     case "/admin": return <Admin />;
     default: return <p>找不到頁面。<Link to="/">回首頁</Link></p>;
   }
