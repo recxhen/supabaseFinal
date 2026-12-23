@@ -23,8 +23,29 @@ export function AuthorName({ id, authors }: { id: string; authors: Map<string, P
   return <strong>{a ? `${a.name}（${ROLE_LABEL[a.role]}）` : "使用者"}</strong>;
 }
 
+export function StarInput({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+  return (
+    <span className="star-input" role="radiogroup" aria-label="評分">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <button
+          type="button"
+          key={n}
+          role="radio"
+          aria-checked={value === n}
+          aria-label={`${n} 分`}
+          className={n <= value ? "on" : ""}
+          onClick={() => onChange(n)}
+        >
+          {n <= value ? "★" : "☆"}
+        </button>
+      ))}
+      <span className="muted"> {value}/5</span>
+    </span>
+  );
+}
+
 export function Stars({ score }: { score: number }) {
-  return <span aria-label={`${score} 分`}>{"★".repeat(score) + "☆".repeat(5 - score)} ({score}/5)</span>;
+  return <span className="stars" aria-label={`${score} 分`}>{"★".repeat(score) + "☆".repeat(5 - score)} ({score}/5)</span>;
 }
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
